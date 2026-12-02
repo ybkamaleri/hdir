@@ -471,12 +471,6 @@ x_axes <- list(
     title = list(text = "Norge"),
     gridLineWidth = 0,
     lineWidth = 1
-#     plotLines = list(list(
-#       value = ref_value,    # 100, in original units
-#       color = "#CC0033",
-#       width = 2.5,
-#       zIndex = 6
-#     ))
   ),
   list(
     min = 0, max = 1, visible = FALSE,
@@ -486,7 +480,7 @@ x_axes <- list(
 )
 hc$x$hc_opts$xAxis <- x_axes     # same effect as hc_xAxis_multiples()
 
-hc <- hc |> 
+hc <- hc |>
   hc_add_series(
     data = highcharter::list_parse2(ref_line),
     type = "line",
@@ -537,3 +531,5 @@ hc <- hc |>
   hc_credits(enabled = FALSE)
 
 hc
+
+# highdir::hd_save(hc, "barometer.JSON")
